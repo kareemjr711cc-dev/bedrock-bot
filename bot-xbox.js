@@ -1,5 +1,6 @@
 const fs = require("fs");
 const bedrock = require("bedrock-protocol");
+const { Titles } = require("prismarine-auth");
 
 const config = JSON.parse(fs.readFileSync("./config.json", "utf8"));
 
@@ -25,7 +26,10 @@ function connect() {
       port: config.server.port,
       version: config.server.version,
       username: config.account.username,
-      offline: false
+      offline: false,
+      authTitle: Titles.MinecraftAndroid,
+      deviceType: "Android",
+      flow: "live"
       // bedrock-protocol handles the Xbox device-code login internally
       // and caches the tokens in ./node_modules/.cache (or the configured profilesFolder)
     });

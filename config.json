@@ -7,6 +7,6 @@
   "account": {
     "username": "AlgyarBot"
   },
-  "offline": false,
+  "offline": true,
   "keepAlive": true
 }

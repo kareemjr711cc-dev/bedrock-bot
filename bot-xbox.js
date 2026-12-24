@@ -4,12 +4,6 @@ const { Titles } = require("prismarine-auth");
 
 const config = JSON.parse(fs.readFileSync("./config.json", "utf8"));
 
-if (config.offline) {
-  console.error("❌ This bot is configured for offline mode.");
-  console.error("❌ For Aternos official servers, set 'offline: false' in config.json");
-  process.exit(1);
-}
-
 // Railway variables (optional): AUTH_MODE, MC_ACCOUNT, AUTH_DIR
 const AUTH = {
   switch:  { authTitle: Titles.MinecraftNintendoSwitch, flow: "live", deviceType: "Nintendo" },
@@ -40,7 +34,7 @@ function connect() {
       username: ACCOUNT,
       profilesFolder: AUTH_DIR,
       ...AUTH[AUTH_MODE],
-      offline: false
+      offline: config.offline === true
       // bedrock-protocol handles the Xbox device-code login internally
       // and caches the tokens in AUTH_DIR
     });

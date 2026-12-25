@@ -39,6 +39,7 @@ function connect() {
       // and caches the tokens in AUTH_DIR
     });
 
+    require("./viewer").attach(client);
     client.on("join", () => {
       console.log(`✅ [BOT] Joined ${config.server.host}:${config.server.port}`);
       console.log(`🎮 [BOT] Playing as: ${client.username}`);

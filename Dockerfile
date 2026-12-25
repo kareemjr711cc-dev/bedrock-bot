@@ -13,6 +13,7 @@ RUN npm install --omit=dev
 
 # Copy bot files
 COPY bot-xbox.js ./
+COPY viewer.js ./
 COPY config.json ./
 
 # Expose no ports (bot connects outbound)
